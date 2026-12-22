@@ -1,0 +1,38 @@
+{
+  "ConvNeXt-Tiny": {
+    "matrix": [
+      [
+        5412,
+        80
+      ],
+      [
+        690,
+        4723
+      ]
+    ],
+    "reported": {
+      "accuracy": 0.9294,
+      "precision": 0.8869,
+      "recall": 0.9854,
+      "f1": 0.9336
+    }
+  },
+  "EfficientNetV2-S": {
+    "matrix": [
+      [
+        5395,
+        97
+      ],
+      [
+        1365,
+        4048
+      ]
+    ],
+    "reported": {
+      "accuracy": 0.8659,
+      "precision": 0.7981,
+      "recall": 0.9823,
+      "f1": 0.8807
+    }
+  }
+}

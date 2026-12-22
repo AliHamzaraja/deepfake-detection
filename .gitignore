@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env*
+.venv/
+data/
+Dataset/
+runs/
+*.zip
+*.jpg
+*.jpeg
+*.pth
+*.pt
+*.safetensors
+kaggle.json

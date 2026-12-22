@@ -1,0 +1,27 @@
+name: CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        python: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Check code and recorded metrics
+        run: |
+          python -m compileall -q evaluate.py plot.py tests
+          python -m unittest discover -s tests -v
+          python evaluate.py
+      - name: Validate notebook format
+        run: |
+          python -m pip install nbformat==5.10.4
+          python -c "import nbformat as n; n.validate(n.read('notebooks/deepfake_detection.ipynb', as_version=4))"

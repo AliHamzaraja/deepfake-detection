@@ -1,0 +1,9 @@
+# Suggested training environment. Install a matching torch/torchvision pair for your GPU.
+torch>=2.4
+torchvision>=0.19
+numpy
+Pillow
+scikit-learn
+matplotlib>=3.7
+grad-cam
+jupyterlab
